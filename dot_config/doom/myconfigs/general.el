@@ -38,9 +38,13 @@
            (file "personal/cosas-que-me-distraen.org")
            "- [ ] %?\n"
            :prepend t)
+          ("pq" "journal rapido" entry
+           (file+datetree "personal/journal.org")
+           "* %<%H:%M>\n%?"
+           :unnarrowed t)
           ("pj" "journal" entry
            (file+datetree "personal/journal.org")
-           "* ¿En que he fallado?\n* ¿Que he hecho bien?\n* ¿Que podría haber hecho de forma diferente?%?"
+           "* %<%H:%M>\n** ¿Estoy contento con el día?\n** ¿Que podría haber hecho diferente?\n** Pensando en voz alta...%?"
            :unnarrowed t))))
 
 (map! :leader
