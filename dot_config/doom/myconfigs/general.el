@@ -38,11 +38,11 @@
            (file "personal/cosas-que-me-distraen.org")
            "- [ ] %?\n"
            :prepend t)
-          ("pq" "journal rapido" entry
+          ("pj" "journal rapido" entry
            (file+datetree "personal/journal.org")
            "* %<%H:%M>\n%?"
            :unnarrowed t)
-          ("pj" "journal" entry
+          ("pJ" "journal" entry
            (file+datetree "personal/journal.org")
            "* %<%H:%M>\n** ¿Estoy contento con el día?\n** ¿Que podría haber hecho diferente?\n** Pensando en voz alta...%?"
            :unnarrowed t))))

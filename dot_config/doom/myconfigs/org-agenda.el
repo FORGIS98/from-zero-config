@@ -29,6 +29,20 @@ PRIORITY may be one of the characters ?A, ?B, or ?C."
     (when (string= "t" (org-entry-get nil "NO_AGENDA"))
       subtree-end)))
 
+(defun my/org-skip-weekends-on-repeat ()
+  "Move a repeated task's schedule to Monday when SKIP_WEEKENDS is t."
+  (when (equal (org-entry-get nil "SKIP_WEEKENDS") "t")
+    (save-excursion
+      (org-back-to-heading t)
+      (forward-line 1)
+      (when (re-search-forward org-scheduled-time-regexp (line-end-position) t)
+        (let* ((position (match-beginning 1))
+               (scheduled (org-time-string-to-time (match-string 1))))
+          (goto-char position)
+          (pcase (nth 6 (decode-time scheduled))
+            (6 (org-timestamp-change 2 'day))
+            (0 (org-timestamp-change 1 'day))))))))
+
 (setq org-agenda-custom-commands
       '(;; ---------------------------------------------------------
         ;; JOB "J"
@@ -107,4 +121,5 @@ PRIORITY may be one of the characters ?A, ?B, or ?C."
   (setq calendar-week-start-day 1))
 
 (after! org
-  (setq org-start-on-weekday 1))
+  (setq org-start-on-weekday 1)
+  (add-hook 'org-todo-repeat-hook #'my/org-skip-weekends-on-repeat))
