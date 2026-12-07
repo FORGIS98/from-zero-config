@@ -2,6 +2,8 @@ configuration {
     modi: "drun,run,window";
     show-icons: true;
     icon-theme: "Papirus-Dark";
+    drun-match-fields: "name,exec";
+    matching: "normal";
 }
 
 @theme "Monokai"
