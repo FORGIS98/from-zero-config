@@ -106,6 +106,9 @@ PRIORITY may be one of the characters ?A, ?B, or ?C."
 
 (setq org-agenda-sort-notime-is-late nil)
 
+;; El log-mode de la agenda solo muestra los "Clocked", sin las entradas "Closed".
+(setq org-agenda-log-mode-items '(clock))
+
 (defun my/pop-to-org-agenda (&optional split)
   "Visit the org agenda, in the current window or a SPLIT."
   (interactive "P")
