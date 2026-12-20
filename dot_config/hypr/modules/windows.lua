@@ -24,3 +24,10 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+hl.window_rule({
+    name  = "flameshot",
+    match = { class = "flameshot" },
+    float = true,
+    move  = "0 0",
+})
